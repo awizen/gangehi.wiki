@@ -1,1 +1,1 @@
-# Welcome to the gangehi wiki!
+[German PowerPoint presentation](http://de.slideshare.net/MichaelAwizen/gangehi-open-source-projekt)
