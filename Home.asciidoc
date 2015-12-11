@@ -2,6 +2,8 @@
 
 Gangehi is a web application which helps you to organise and to control the approval processes in your organisation. It is a full profile JEE application thus in order to run it you need to have an application server and a SQL database in your environment. The current prototype of this application is based on the WildFly Application Server and the MySQL database, but you are free to experiment with other JEE containers and SQL DBs. The Workflow-Management is based on the BPMN 2.0 standard and the current jBPM implementation.
 
+_Please be aware that the current state of this application is a prototype. This means that many of implemented features are still far from being perfect or they even have evidently only a prove of concept character. Nevertheless this basic state of the Gangehi application is a good basis for production ready approval system or at least for educational and experimental purposes._
+
 ### For more project information please see:
 
 http://de.slideshare.net/MichaelAwizen/gangehi-open-source-project[English PowerPoint presentation]
@@ -73,11 +75,35 @@ The name of this DB schema is `jbpm` and it is configured in the file `gangehi-d
 
 ### Deploy the approval process to maven
 
-This application implies https://maven.apache.org/[maven] in your environment. It is important to deploy the process definition to maven before you try to deploy Gangehi to Wildfly.
+This application requires https://maven.apache.org/[maven] in your environment. It is important to deploy the process definition to maven before you try to deploy Gangehi to Wildfly.
 
-In order to deploy the process definition to maven just go the project `gangehi-processes` and call `maven install` there. Please ensure that the this maven build process succeeds before proceeding with the application deployment.
+In order to deploy the process definition to maven just go the project `gangehi-processes` and call `maven install` there. Please ensure that the maven build process succeeds before proceeding with the application deployment.
 
+The Gangehi application imports the approval process definition from the maven repository on every startup of the application.
+
+### Deploy the Gangehi application
+
+Now you can deploy the Gangehi application to the WildFly AS. To do so just start the WildFly application server first. Now you can build and deploy Gangehi using maven. Just go to the main `gangehi` project folder and run the following maven statement. This call assumes the application server locally:
+
+`maven clean install wildfly:deploy`
+
+If the default port 9990 is already in use on your server, you have to use the parameter `wildfly.port` with a free port and change the management port configuration in standalone-full.xml, e.g.:
+
+[source,xml]
+----
+<socket-binding name="management-http" interface="management" port="${jboss.management.http.port:9991}"/>
+----
 
 ### Initialize the DB
 
-After the DB itself and the DB configuration are in place please start the application. All tables will be generated automatically. Please ensure that there are tables in both schemas after the application start.
+If the DB was configured correctly all tables will be generated automatically just after the first deployment and application strtup. Please ensure that there are tables in both schemas after the application start.
+
+Now you have to insert some initial properties to the DB and to customise your application instance.
+
+For the initial configuration please use the file `import.sql` from the `gangehi-model-ejb` project. Just execute all insert statements in the `gangehi` schema of your DB. Most of the properties form this file regard the email configuration. Please configure your SMTP server and the user credentials there. You should set up your SMTP configuration in order to be able to reasonably test and use the application. Even the first user registration relies on the working email infrastructure.
+
+### Finished
+
+Now you should be able to call your Gangehi instance at http://localhost:8080/gangehi-web/[http://localhost:8080/gangehi-web/]. The first steps will be registering your self as a user. Then you can immediately start your fist distributed approval process...
+
+## Enjoy!
