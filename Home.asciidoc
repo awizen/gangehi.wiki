@@ -14,24 +14,67 @@ Download and setup http://wildfly.org[WildFly Application Server]
 
 Get and install a SQL database like e.g. https://www.mysql.com/[MySQL Community Edition]
 
+### Database preparation
+
+Generate two empty schemas in your DB `jbpm` and `gangehi` manually. The first one is for the process engine tables. The second one is the application schema. The tables will be generated automatically on the first start of the application.
+
+
 ### Configure the datasource in your WildFly AS:
 
-Edit the `datasources` section in the standalone-full.xml file (under ..\wildfly-9.0.1.Final\standalone\configuration). Add a new datasource there. The jndi-name `java:jboss/datasources/gangehiDS` is referenced in the source code in the file persistence.xml.
+Edit the `datasources` section in the standalone-full.xml file (under \wildfly-9.0.1.Final\standalone\configuration). Add a new datasource there. The jndi-name `java:jboss/datasources/gangehiDS` is referenced in the source code in the file persistence.xml. The URL should reflect your DB location. In this example I use the `gangehi` DB schema. This schema is for your application tables.
 
 [source,xml]
 ----
-             <xa-datasource jndi-name="java:jboss/datasources/gangehiDS" pool-name="MySQLPool" enabled="true">
-                    <xa-datasource-property name="URL">
-                        jdbc:mysql://NAS219p1:3306/gangehi
-                    </xa-datasource-property>
-                    <driver>mysql</driver>
-                    <security>
-                        <user-name>gangehi</user-name>
-                        <password>gangehi</password>
-                    </security>
-                    <validation>
-                        <valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLValidConnectionChecker"/>
-                        <exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLExceptionSorter"/>
-                    </validation>
-                </xa-datasource>
+<xa-datasource jndi-name="java:jboss/datasources/gangehiDS" pool-name="MySQLPool" enabled="true">
+	<xa-datasource-property name="URL">
+		jdbc:mysql://NAS219p1:3306/gangehi
+	</xa-datasource-property>
+	<driver>mysql</driver>
+	<security>
+		<user-name>gangehi</user-name>
+		<password>gangehi</password>
+	</security>
+	<validation>
+		<valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLValidConnectionChecker"/>
+		<exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLExceptionSorter"/>
+	</validation>
+</xa-datasource>
 ----
+
+In the `datasources` section under the `drivers` element there should be your MySQL driver configured:
+
+[source,xml]
+----
+<driver name="mysql" module="com.mysql">
+	<xa-datasource-class>com.mysql.jdbc.jdbc2.optional.MysqlXADataSource</xa-datasource-class>
+</driver>
+----
+
+Don't forget to place your drivers jar under the Wildfly modules (\wildfly-9.0.1.Final\modules\system\layers\base\com\mysql\main).
+
+Now for the jBPM tables you need another schema and an another schema configuration.
+The name of this DB schema is `jbpm` and it is configured in the file `gangehi-ds.xml` in the project `gangehi-ear`. Customise the URL and the user credentials.
+
+[source,xml]
+----
+<xa-datasource jndi-name="java:jboss/datasources/gangehi_jbpmDS" pool-name="jBPMSQLPool" enabled="true">
+	<xa-datasource-property name="URL">jdbc:mysql://NAS219p1:3306/jbpm</xa-datasource-property> 
+	<driver>mysql</driver>
+	<security>
+		<user-name>jbpm</user-name>
+		<password>jbpm</password>
+	</security>
+	<validation>
+      <valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLValidConnectionChecker"></valid-connection-checker>
+      <exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLExceptionSorter"></exception-sorter>
+    </validation>
+</xa-datasource>
+----
+
+### Deploy the process to maven
+
+This application implies https://maven.apache.org/[maven] in your environment. It is important to deploy the process definition to maven before  
+
+### Initialize the DB
+
+After the DB itself and the DB configuration are in place please start 
