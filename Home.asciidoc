@@ -2,7 +2,7 @@
 
 Gangehi is a web application which helps you to organise and to control the approval processes in your organisation. It is a full profile JEE application thus in order to run it you need to have an application server and a SQL database in your environment. The current prototype of this application is based on the WildFly Application Server and the MySQL database, but you are free to experiment with other JEE containers and SQL DBs. The Workflow-Management is based on the BPMN 2.0 standard and the current jBPM implementation.
 
-_Please be aware that the current state of this application is a prototype. This means that many of implemented features are still far from being perfect or they even have evidently only a prove of concept character. Nevertheless this basic state of the Gangehi application is a good basis for production ready approval system or at least for educational and experimental purposes._
+_Please be aware that the current state of this application is a prototype. This means that many of implemented features are still far from being perfect or they even have evidently only a proof of concept character. Nevertheless this basic state of the Gangehi application is a good basis for production ready approval system or at least for educational and experimental purposes._
 
 ### For more project information please see:
 
