@@ -77,7 +77,7 @@ The name of this DB schema is `jbpm` and it is configured in the file `gangehi-d
 
 This application requires https://maven.apache.org/[maven] in your environment. It is important to deploy the process definition to maven before you try to deploy Gangehi to Wildfly.
 
-In order to deploy the process definition to maven just go the project `gangehi-processes` and call `maven install` there. Please ensure that the maven build process succeeds before proceeding with the application deployment.
+In order to deploy the process definition to maven just go to the project `gangehi-processes` and call `maven install` there. Please ensure that the maven build process succeeds before proceeding with the application deployment.
 
 The Gangehi application imports the approval process definition from the maven repository on every startup of the application.
 
