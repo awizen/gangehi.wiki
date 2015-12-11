@@ -71,7 +71,7 @@ The name of this DB schema is `jbpm` and it is configured in the file `gangehi-d
 </xa-datasource>
 ----
 
-### Deploy the process to maven
+### Deploy the approval process to maven
 
 This application implies https://maven.apache.org/[maven] in your environment. It is important to deploy the process definition to maven before you try to deploy Gangehi to Wildfly.
 
