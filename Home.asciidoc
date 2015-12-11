@@ -1,8 +1,8 @@
 ## Welcome to Gangehi!
 
-Gangehi is a web application which helps you to organise and to control the approval processes in your organisation. It is a full profile JEE application thus in order to run it you need to have an application server and a SQL database in your environment. The current prototype of this application is based on the WildFly Application Server and the MySQL database, but you are free to experiment with other JEE containers and SQL DBs. The Workflow-Management is based on the BPMN 2.0 standard and the current jBPM implementation.
+Gangehi is a web application which helps you to organise and to control the approval processes in your organisation. It is a full profile JEE application thus in order to run it you need to have an application server and an SQL database in your environment. The current prototype of this application is based on the WildFly Application Server and the MySQL database, but you are free to experiment with other JEE containers and SQL DBs. The Workflow-Management is based on the BPMN 2.0 standard and the current jBPM implementation.
 
-_Please be aware that the current state of this application is a prototype. This means that many of implemented features are still far from being perfect or they even have evidently only a proof of concept character. Nevertheless this basic state of the Gangehi application is a good basis for production ready approval system or at least for educational and experimental purposes._
+_Please be aware that the current state of this application is a prototype. This means that many of the implemented features are still far from being perfect or they even have evidently only a proof of concept character. Nevertheless this basic state of the Gangehi application is a good basis for production ready approval system or at least for educational and experimental purposes._
 
 ### For more project information please see:
 
@@ -14,7 +14,7 @@ http://de.slideshare.net/MichaelAwizen/gangehi-open-source-projekt[German PowerP
 
 Download and setup http://wildfly.org[WildFly Application Server]
 
-Get and install a SQL database like e.g. https://www.mysql.com/[MySQL Community Edition]
+Get and install an SQL database like e.g. https://www.mysql.com/[MySQL Community Edition]
 
 ### Database preparation
 
@@ -100,10 +100,10 @@ If the DB was configured correctly all tables will be generated automatically ju
 
 Now you have to insert some initial properties to the DB and to customise your application instance.
 
-For the initial configuration please use the file `import.sql` from the `gangehi-model-ejb` project. Just execute all insert statements in the `gangehi` schema of your DB. Most of the properties form this file regard the email configuration. Please configure your SMTP server and the user credentials there. You should set up your SMTP configuration in order to be able to reasonably test and use the application. Even the first user registration relies on the working email infrastructure.
+For the initial configuration please use the file `import.sql` from the `gangehi-model-ejb` project. Just execute all insert statements in the `gangehi` schema of your DB. Most of the properties from this file control the email configuration. Please configure your SMTP server and the user credentials there. You should set up your SMTP configuration in order to be able to reasonably test and use the application. Even the first user registration relies on the working email infrastructure.
 
 ### Finished
 
-Now you should be able to call your Gangehi instance at http://localhost:8080/gangehi-web/[http://localhost:8080/gangehi-web/]. The first steps will be registering yourself as a user. Then you can immediately start your fist distributed approval process...
+Now you should be able to call your Gangehi instance at http://localhost:8080/gangehi-web/[http://localhost:8080/gangehi-web/]. The first steps will be registering yourself as a user. Then you can immediately start your first distributed approval process...
 
 ## Enjoy!
