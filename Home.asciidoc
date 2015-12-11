@@ -96,7 +96,7 @@ If the default port 9990 is already in use on your server, you have to use the p
 
 ### Initialize the DB
 
-If the DB was configured correctly all tables will be generated automatically just after the first deployment and application strtup. Please ensure that there are tables in both schemas after the application start.
+If the DB was configured correctly all tables will be generated automatically just after the first deployment and application startup. Please ensure that there are tables in both schemas after the application start.
 
 Now you have to insert some initial properties to the DB and to customise your application instance.
 
@@ -104,6 +104,6 @@ For the initial configuration please use the file `import.sql` from the `gangehi
 
 ### Finished
 
-Now you should be able to call your Gangehi instance at http://localhost:8080/gangehi-web/[http://localhost:8080/gangehi-web/]. The first steps will be registering your self as a user. Then you can immediately start your fist distributed approval process...
+Now you should be able to call your Gangehi instance at http://localhost:8080/gangehi-web/[http://localhost:8080/gangehi-web/]. The first steps will be registering yourself as a user. Then you can immediately start your fist distributed approval process...
 
 ## Enjoy!
