@@ -1,0 +1,37 @@
+## Welcome to Gangehi!
+
+Gangehi is a web application which helps you to organise and to control the approval processes in your organisation. It is a full profile JEE application thus in order to run it you need to have an application server and a SQL database in your environment. The current prototype of this application is based on the WildFly Application Server and the MySQL database, but you are free to experiment with other JEE containers and SQL DBs. The Workflow-Management is based on the BPMN 2.0 standard and the current jBPM implementation.
+
+### For more project information please see:
+
+http://de.slideshare.net/MichaelAwizen/gangehi-open-source-project[English PowerPoint presentation]
+
+http://de.slideshare.net/MichaelAwizen/gangehi-open-source-projekt[German PowerPoint presentation]
+
+### Setting Up and Getting Started
+
+Download and setup http://wildfly.org[WildFly Application Server]
+
+Get and install a SQL database like e.g. https://www.mysql.com/[MySQL Community Edition]
+
+### Configure the datasource in your WildFly AS:
+
+Edit the `datasources` section in the standalone-full.xml file (under ..\wildfly-9.0.1.Final\standalone\configuration). Add a new datasource there. The jndi-name `java:jboss/datasources/gangehiDS` is referenced in the source code in the file persistence.xml.
+
+[source,xml]
+----
+             <xa-datasource jndi-name="java:jboss/datasources/gangehiDS" pool-name="MySQLPool" enabled="true">
+                    <xa-datasource-property name="URL">
+                        jdbc:mysql://NAS219p1:3306/gangehi
+                    </xa-datasource-property>
+                    <driver>mysql</driver>
+                    <security>
+                        <user-name>gangehi</user-name>
+                        <password>gangehi</password>
+                    </security>
+                    <validation>
+                        <valid-connection-checker class-name="org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLValidConnectionChecker"/>
+                        <exception-sorter class-name="org.jboss.jca.adapters.jdbc.extensions.mysql.MySQLExceptionSorter"/>
+                    </validation>
+                </xa-datasource>
+----
