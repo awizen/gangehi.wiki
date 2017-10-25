@@ -97,7 +97,7 @@ A reference to the security domain `secureDomain` is defined the file `jboss-web
 
 This application requires https://maven.apache.org/[maven] in your environment. It is important to deploy the process definition to maven before you try to deploy Gangehi to Wildfly.
 
-In order to deploy the process definition to maven just go to the project `gangehi-processes` and call `maven install` there. Please ensure that the maven build process succeeds before proceeding with the application deployment.
+In order to deploy the process definition to maven just go to the project `gangehi-processes` and call `mvn clean install` there. Please ensure that the maven build process succeeds before proceeding with the application deployment.
 
 The Gangehi application imports the approval process definition from the maven repository on every startup of the application.
 
@@ -105,7 +105,7 @@ The Gangehi application imports the approval process definition from the maven r
 
 Now you can deploy the Gangehi application to the WildFly AS. To do so just start the WildFly application server first. Now you can build and deploy Gangehi using maven. Just go to the main `gangehi` project folder and run the following maven statement. This call assumes the application server locally:
 
-`maven clean install wildfly:deploy`
+`mvn clean install wildfly:deploy`
 
 If the default port 9990 is already in use on your server, you have to use the parameter `wildfly.port` with a free port and change the management port configuration in standalone-full.xml, e.g.:
 
