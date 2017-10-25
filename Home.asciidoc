@@ -75,6 +75,8 @@ The name of this DB schema is `jbpm` and it is configured in the file `gangehi-d
 
 ### Configure the Security for the Web-App
 
+A reference to the security domain 'secureDomain' is defined the file 'jboss-web.xml' in the Module 'gangehi-web'. The configuration of this security domain has to be placed in the file 'standalone-full.xml'. Add the following to the section '<security-domains>':
+
 [source,xml]
 ----
 <security-domain name="secureDomain" cache-type="default">
