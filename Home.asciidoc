@@ -73,6 +73,23 @@ The name of this DB schema is `jbpm` and it is configured in the file `gangehi-d
 </xa-datasource>
 ----
 
+### Configure the Security for the Web-App
+
+[source,xml]
+----                <security-domain name="secureDomain" cache-type="default">
+                    <authentication>
+                        <login-module code="org.jboss.security.auth.spi.DatabaseServerLoginModule" flag="required">
+                            <module-option name="dsJndiName" value="java:jboss/datasources/gangehiDS"/>
+                            <module-option name="principalsQuery" value="SELECT passwd FROM User WHERE userId=? and emailVerified=1"/>
+                            <module-option name="rolesQuery" value="SELECT ur.role, 'Roles' FROM UserRole ur, User u, User_UserRole uru WHERE u.userId=? and u.id = uru.users_id and uru.userRoles_id = ur.id"/>
+                            <module-option name="password-stacking" value="useFirstPass"/>
+                            <module-option name="hashAlgorithm" value="MD5"/>
+                            <module-option name="hashEncoding" value="hex"/>
+                        </login-module>
+                    </authentication>
+                </security-domain>
+---
+
 ### Deploy the approval process to maven
 
 This application requires https://maven.apache.org/[maven] in your environment. It is important to deploy the process definition to maven before you try to deploy Gangehi to Wildfly.
