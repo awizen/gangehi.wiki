@@ -21,7 +21,7 @@ Get and install an SQL database like e.g. https://www.mysql.com/[MySQL Community
 Generate two empty schemas in your DB `jbpm` and `gangehi` manually. The first one is for the process engine tables. The second one is the application schema. The tables will be generated automatically on the first start of the application.
 
 
-### Configure the datasource in your WildFly AS:
+### Configure the datasource in your WildFly AS
 
 Edit the `datasources` section in the standalone-full.xml file (under \wildfly-9.0.1.Final\standalone\configuration). Add a new datasource there. The jndi-name `java:jboss/datasources/gangehiDS` is referenced in the source code in the file persistence.xml. The URL should reflect your DB location. In this example I use the `gangehi` DB schema. This schema is for your application tables.
 
@@ -75,7 +75,7 @@ The name of this DB schema is `jbpm` and it is configured in the file `gangehi-d
 
 ### Configure the Security for the web application
 
-A reference to the security domain `secureDomain` is defined the file `jboss-web.xml` in the Module `gangehi-web`. The configuration of this security domain has to be placed in the file `standalone-full.xml`. Add the following to the section `<security-domains>`:
+A reference to the security domain `secureDomain` is defined the file `jboss-web.xml` in the Module `gangehi-web`. The configuration of this security domain has to be placed in the file `standalone-full.xml`. Add the following to the section `<security-domains>` there:
 
 [source,xml]
 ----
